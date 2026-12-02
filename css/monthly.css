@@ -1,0 +1,423 @@
+/* ================================
+   MONTHLY CALENDAR PAGE
+   Main layout and page header
+================================ */
+
+.monthly-content {
+    max-width: 1500px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "header legend" "calendar calendar";
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 22px;
+}
+
+.monthly-page-header {
+    grid-area: header;
+}
+
+.calendar-legend {
+    grid-area: legend;
+}
+
+.monthly-calendar-panel {
+    grid-area: calendar;
+}
+
+.monthly-page-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.monthly-page-title > i {
+    font-size: 2rem;
+    color: var(--color-primary, #6842bd);
+}
+
+.monthly-page-title h1 {
+    margin: 0;
+}
+
+.monthly-page-title p {
+    margin: 5px 0 0;
+    color: var(--color-text-muted, #6c757d);
+}
+
+
+/* ========================
+   CALENDAR LEGEND
+======================== */
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 9px 13px;
+    border: 1px solid #e7e2f2;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(35, 20, 65, .05);
+    font-size: .9rem;
+}
+
+/* Legend and calendar indicators */
+.legend-dot,
+.calendar-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+}
+
+/* Pending tasks */
+.legend-pending,
+.dot-pending {
+    background: #8b5cf6;
+}
+
+/* Completed tasks */
+.legend-completed,
+.dot-completed {
+    background: #22a06b;
+}
+
+/* Days without tasks */
+.legend-empty {
+    background: repeating-linear-gradient(
+        135deg,
+        #a5a5a5 0 2px,
+        #fff 2px 4px
+    );
+    border: 1px solid #a5a5a5;
+}
+
+
+/* =====================
+   CALENDAR PANEL
+===================== */
+
+.monthly-calendar-panel {
+    padding: 24px;
+    background: linear-gradient(
+        135deg,
+        #eee8ff 0%,
+        #f3f0ff 45%,
+        #eaf4ff 100%
+    );
+    border: 1px solid #ddd4f5;
+    border-radius: 18px;
+    box-shadow: 0 8px 26px rgba(88, 65, 150, .12);
+}
+
+
+/* ========================
+   MONTH NAVIGATION
+======================== */
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.calendar-navigation h2 {
+    min-width: 240px;
+    text-align: center;
+    margin: 0;
+    text-transform: capitalize;
+    font-size: 1.4rem;
+    font-weight: 650;
+}
+
+.calendar-nav-button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ded9e9;
+    background: #f8f7fc;
+    border-radius: 12px;
+    color: inherit;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+/* Navigation button hover */
+.calendar-nav-button:hover {
+    background: var(--color-primary, #6842bd);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+
+/* ===================
+   CALENDAR GRID
+==================== */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* Weekday labels */
+.calendar-weekdays > div {
+    text-align: center;
+    font-weight: 650;
+    padding: 10px 0;
+    color: #73758a;
+}
+
+
+/* ==========================
+   CALENDAR DAY CELLS
+========================== */
+
+.calendar-day {
+    min-height: 112px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f8f9fc
+    );
+    text-align: left;
+    padding: 10px;
+    position: relative;
+    color: inherit;
+    transition: border-color .18s, background .18s, box-shadow .18s, transform .18s;
+}
+
+/* Empty calendar days */
+.calendar-day:not(.calendar-day-has-tasks) {
+    background-color: #f1f1f8;
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 10px,
+        rgba(148, 163, 184, .12) 10px 12px
+    );
+    border-color: #e1e3ed;
+}
+
+/* Calendar days containing tasks */
+.calendar-day-has-tasks {
+    cursor: pointer;
+    border-color: #ded6f5;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f8f5ff
+    );
+}
+
+/* Hover effect for days with tasks */
+.calendar-day-has-tasks:hover {
+    background: #f5f0ff;
+    border-color: #8b5cf6;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, .12);
+    transform: translateY(-1px);
+}
+
+/* Days outside the current month */
+.calendar-day-outside {
+    opacity: .38;
+}
+
+/* Day number */
+.calendar-day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    font-weight: 500;
+}
+
+/* Highlight current day */
+.calendar-day-today .calendar-day-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--color-primary, #6842bd);
+    color: #fff;
+    font-weight: 700;
+}
+
+
+/* ======================
+   TASK INDICATORS
+====================== */
+
+.calendar-day-indicators {
+    display: flex;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+/* Indicator visibility */
+.calendar-dot {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .8);
+}
+
+/* Task counter */
+.calendar-task-count {
+    display: block;
+    font-size: .8rem;
+    color: #667085;
+    margin-top: 8px;
+}
+
+/* Keyboard accessibility */
+.calendar-day-has-tasks:focus-visible {
+    outline: 3px solid rgba(139, 92, 246, .35);
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   TASK DETAILS MODAL
+========================= */
+
+.monthly-task-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.monthly-task-item:last-child {
+    border-bottom: 0;
+}
+
+/* Task title */
+.monthly-task-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+/* Task information */
+.monthly-task-time,
+.monthly-task-category {
+    margin: 4px 0;
+    color: #667085;
+    font-size: .9rem;
+}
+
+/* Task status label */
+.monthly-task-status {
+    display: inline-block;
+    font-size: .8rem;
+    padding: 4px 9px;
+    border-radius: 20px;
+    margin-top: 6px;
+}
+
+/* Pending task status */
+.status-pending {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+/* Completed task status */
+.status-completed {
+    color: #087443;
+    background: #dcfce7;
+}
+
+/* Completed task title */
+.task-is-completed .monthly-task-title {
+    color: #6b7280;
+}
+
+
+/* ===============================
+   RESPONSIVE DESIGN - TABLETS
+=============================== */
+
+@media (max-width: 1100px) {
+    .monthly-content {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "legend"
+            "calendar";
+        row-gap: 18px;
+    }
+
+    .calendar-legend {
+        justify-content: flex-start;
+    }
+}
+
+/* ===============================
+   RESPONSIVE DESIGN - MOBILE
+=============================== */
+
+@media (max-width: 768px) {
+    .monthly-calendar-panel {
+        padding: 12px;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 82px;
+        padding: 6px;
+        font-size: .85rem;
+    }
+
+    .calendar-navigation h2 {
+        min-width: 160px;
+        font-size: 1.1rem;
+    }
+
+    .calendar-task-count {
+        font-size: .65rem;
+    }
+
+    .legend-item {
+        font-size: .82rem;
+        padding: 7px 10px;
+    }
+}
+
+/* ===============
+   SMALL MOBILE 
+=================*/
+
+@media (max-width: 480px) {
+    .calendar-day {
+        min-height: 65px;
+    }
+
+    .calendar-day-indicators {
+        margin-top: 8px;
+    }
+
+    .calendar-task-count {
+        display: none;
+    }
+
+    .calendar-legend {
+        gap: 8px;
+    }
+
+    .legend-item {
+        padding: 6px 9px;
+    }
+}
+

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TaskFlow</title>
+        <link rel="icon" type="image/svg+xml" href="assets/imagens/favicon.svg">
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <div class="app-layout">
+
+            <!-- Application sidebar -->
+
+            <header class="sidebar">
+
+                <!-- Application brand -->
+
+                <a class="sidebar-brand" href="index.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>TaskFlow</span>
+                </a>
+
+                <!-- Main navigation -->
+
+                <nav class="sidebar-nav">
+                    <a class="nav-link active" href="index.html" aria-current="page">
+                        <i class="fa-solid fa-calendar-week"></i>
+                        <span>Esta semana</span>
+                    </a>
+                    <a class="nav-link" href="this-month.html">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Este Mês</span>
+                    </a>
+                    <a class="nav-link" href="all-tasks.html">
+                        <i class="fa-solid fa-list"></i>
+                        <span>Todas as tarefas</span>
+                    </a>
+                </nav>
+
+                <!-- Authentication controls -->
+
+                <div class="sidebar-auth">
+
+                    <!-- Login button -->
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-primary w-100"
+                        id="auth-button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#auth-modal">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Iniciar sessão</span>
+                    </button>
+
+                    <!-- Authenticated user panel -->
+
+                    <div id="user-panel" class="d-none">
+
+                        <!-- User avatar and status -->
+
+                        <div class="user-profile">
+                            <button
+                                type="button"
+                                id="avatar-button"
+                                class="avatar-button"
+                                aria-label="Alterar avatar"
+                                data-bs-toggle="modal"
+                                data-bs-target="#avatar-modal">
+                                <i id="user-avatar" class="fa-solid fa-user"></i>
+                            </button>
+                            <div class="user-status">
+                                <span class="status-indicator"></span>
+                                <span>Online</span>
+                            </div>
+                        </div>
+
+                        <!-- Logout button -->
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary w-100"
+                            id="logout-button">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Terminar sessão</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <main class="main-content my-4">
+                
+                <!-- Weekly planning header -->
+
+                <div class="week-header">
+                    <header class="week-title">
+                        <p id="user-name" class="d-none mb-2"></p>
+                        <h1>O meu planeamento semanal</h1>
+                        <p>
+                            Organiza as tuas tarefas, define horários
+                            e acompanha o teu progresso.
+                        </p>
+                    </header>
+
+                    <!-- Week navigation -->
+                    
+                    <aside class="week-navigation">
+
+                        <!-- Previous week -->
+
+                        <button
+                            type="button"
+                            id="previous-week"
+                            aria-label="Semana anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <!-- Current week -->
+
+                        <h2 id="week-label">
+                            A carregar semana...
+                        </h2>
+
+                        <!-- Next week -->
+
+                        <button
+                            type="button"
+                            id="next-week"
+                            aria-label="Semana seguinte">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </aside>
+                </div>
+
+                <!-- Weekly statistics -->
+                
+                <div class="weekly-statistics">
+
+                    <!-- Total tasks -->
+
+                    <article class="stat-card">
+                        <div class="stat-icon stat-purple">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p id="total-tasks" class="stat-value">0</p>
+                            <h3>Tarefas esta semana</h3>
+                        </div>
+                    </article>
+
+                    <!-- Completed tasks -->
+
+                    <article class="stat-card">
+                        <div class="stat-icon stat-green">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p id="completed-tasks" class="stat-value">0</p>
+                            <h3>Concluídas</h3>
+                        </div>
+                    </article>
+
+                    <!-- Pending tasks -->
+
+                    <article class="stat-card">
+                        <div class="stat-icon stat-orange">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p id="pending-tasks" class="stat-value">0</p>
+                            <h3>Por concluir</h3>
+                        </div>
+                    </article>
+
+                    <!-- Weekly progress -->
+
+                    <article class="stat-card progress-card">
+                        <div class="progress-circle">
+                            <div class="progress-value">
+                                <p id="progress-percentage">0%</p>
+                            </div>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Progresso semanal</h3>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Main planner layout -->
+
+                <div class="planner-layout">
+
+                    <!-- Weekly task planner -->
+
+                    <section id="weekly-planner">
+
+                        <!-- Planner header -->
+
+                        <div class="planner-header">
+                            <h2>Planeamento da semana</h2>
+                            
+                            <!-- Task filters -->
+
+                            <div class="task-filters" role="group" aria-label="Filtrar tarefas">
+                                <button
+                                    type="button"
+                                    class="task-filter active"
+                                    data-filter="all"
+                                    aria-pressed="true">
+                                    Todas
+                                </button>
+                                <button
+                                    type="button"
+                                    class="task-filter"
+                                    data-filter="pending"
+                                    aria-pressed="false">
+                                    Por concluir
+                                </button>
+                                <button
+                                    type="button"
+                                    class="task-filter"
+                                    data-filter="completed"
+                                    aria-pressed="false">
+                                    Concluídas
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Monday -->
+
+                        <details class="day-card" id="monday-card">
+                            <summary class="day-header">
+                                <span class="day-title">Segunda-feira</span>
+                                <span class="day-date"></span>
+                                <span class="day-task-count" role="status" aria-label="Número de tarefas do dia"></span>
+                                <i class="fa-solid fa-chevron-down day-toggle-icon"></i>
+                            </summary>
+                            <ul class="task-list" id="monday-tasks">
+
+                                <!-- Tasks will be added dynamically with JavaScript -->
+
+                            </ul>
+                        </details>
+
+                        <!-- Tuesday -->
+
+                        <details class="day-card" id="tuesday-card">
+                            <summary class="day-header">
+                                <span class="day-title">Terça-feira</span>
+                                <span class="day-date"></span>
+                                <span class="day-task-count" role="status" aria-label="Número de tarefas do dia"></span>
+                                <i class="fa-solid fa-chevron-down day-toggle-icon"></i>
+                            </summary>
+                            <ul class="task-list" id="tuesday-tasks">
+
+                                <!-- Tasks will be added dynamically with JavaScript -->
+
+                            </ul>
+                        </details>
+
+                        <!-- Wednesday -->
+
+                        <details class="day-card" id="wednesday-card">
+                            <summary class="day-header">
+                                <span class="day-title">Quarta-feira</span>
+                                <span class="day-date"></span>
+                                <span class="day-task-count" role="status" aria-label="Número de tarefas do dia"></span>
+                                <i class="fa-solid fa-chevron-down day-toggle-icon"></i>
+                            </summary>
+                            <ul class="task-list" id="wednesday-tasks">
+
+                                <!-- Tasks will be added dynamically with JavaScript -->
+
+                            </ul>
+                        </details>
+
+                        <!-- Thursday -->
+
+                        <details class="day-card" id="thursday-card">
+                            <summary class="day-header">
+                                <span class="day-title">Quinta-feira</span>
+                                <span class="day-date"></span>
+                                <span class="day-task-count" role="status" aria-label="Número de tarefas do dia"></span>
+                                <i class="fa-solid fa-chevron-down day-toggle-icon"></i>
+                            </summary>
+                            <ul class="task-list" id="thursday-tasks">
+
+                                <!-- Tasks will be added dynamically with JavaScript -->
+
+                            </ul>
+                        </details>
+
+                        <!-- Friday -->
+
+                        <details class="day-card" id="friday-card">
+                            <summary class="day-header">
+                                <span class="day-title">Sexta-feira</span>
+                                <span class="day-date"></span>
+                                <span class="day-task-count" role="status" aria-label="Número de tarefas do dia"></span>
+                                <i class="fa-solid fa-chevron-down day-toggle-icon"></i>
+                            </summary>
+                            <ul class="task-list" id="friday-tasks">
+
+                                <!-- Tasks will be added dynamically with JavaScript -->
+
+                            </ul>
+                        </details>
+
+                        <!-- Saturday -->
+
+                        <details class="day-card" id="saturday-card">
+                            <summary class="day-header">
+                                <span class="day-title">Sábado</span>
+                                <span class="day-date"></span>
+                                <span class="day-task-count" role="status" aria-label="Número de tarefas do dia"></span>
+                                <i class="fa-solid fa-chevron-down day-toggle-icon"></i>
+                            </summary>
+                            <ul class="task-list" id="saturday-tasks">
+
+                                <!-- Tasks will be added dynamically with JavaScript -->
+
+                            </ul>
+                        </details>
+
+                        <!-- Sunday -->
+
+                        <details class="day-card" id="sunday-card">
+                            <summary class="day-header">
+                                <span class="day-title">Domingo</span>
+                                <span class="day-date"></span>
+                                <span class="day-task-count" role="status" aria-label="Número de tarefas do dia"></span>
+                                <i class="fa-solid fa-chevron-down day-toggle-icon"></i>
+                            </summary>
+                            <ul class="task-list" id="sunday-tasks">
+
+                                <!-- Tasks will be added dynamically with JavaScript -->
+
+                            </ul>
+                        </details>
+
+                        <!-- Task template -->
+
+                        <template id="task-template">
+                            <li class="task-item">
+
+                                <!-- Task completion -->
+
+                                <input
+                                    type="checkbox"
+                                    class="task-checkbox"
+                                    aria-label="Marcar tarefa como concluída">
+
+                                <!-- Task description -->
+
+                                <span class="task-description"></span>
+
+                                <!-- Task notes -->
+
+                                <span class="task-notes"></span>
+
+                                <!-- Task category -->
+
+                                <span class="task-category">
+                                    <i class="fa-solid fa-tag task-category-icon"></i>
+                                    <span class="task-category-name"></span>
+                                </span>
+
+                                <!-- Task time -->
+
+                                <span class="task-time">
+                                    <i class="fa-regular fa-clock"></i>
+                                    <span class="task-time-value"></span>
+                                </span>
+
+                                <!-- Task actions -->
+
+                                <div class="task-actions">
+
+                                    <!-- Edit task -->
+
+                                    <button
+                                        type="button"
+                                        class="task-edit-button"
+                                        aria-label="Editar tarefa">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+
+                                    <!-- Delete task -->
+
+                                    <button
+                                        type="button"
+                                        class="task-delete-button"
+                                        aria-label="Eliminar tarefa">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </li>
+                        </template>
+                    </section>
+
+                    <!-- Add new task -->
+
+                    <section id="add-task">
+
+                        <!-- Form header -->
+
+                        <div class="task-form-header">
+                            <div class="task-form-header-icon">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                            <div class="task-form-header-content">
+                                <h2>Adicionar tarefa</h2>
+                            </div>
+                        </div>
+                        <p class="required-note">
+                            <span class="required-mark">*</span>
+                            Campos de preenchimento obrigatório
+                        </p>
+                        <form id="add-task-form">
+
+                            <!-- Task description -->
+
+                            <div class="mb-3">
+                                <label for="task-title" class="form-label">
+                                    Descrição da tarefa
+                                    <span class="required-mark">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="task-title"
+                                    name="task-title"
+                                    class="form-control"
+                                    placeholder="Ex.: Estudar JavaScript"
+                                    required>
+                            </div>
+
+                            <!-- Task date and category -->
+
+                            <div class="task-form-grid">
+
+                                <!-- Task date -->
+
+                                <div class="mb-3">
+                                    <label for="task-date" class="form-label">
+                                        Data
+                                        <span class="required-mark">*</span>
+                                    </label>
+                                    <input
+                                        type="date"
+                                        id="task-date"
+                                        name="task-date"
+                                        class="form-control"
+                                        required>
+                                </div>
+
+                                <!-- Task category -->
+
+                                <div class="mb-3">
+                                    <label for="task-category" class="form-label">
+                                        Categoria
+                                        <span class="required-mark">*</span>
+                                    </label>
+                                    <select
+                                        id="task-category"
+                                        name="task-category"
+                                        class="form-select"
+                                        required>
+                                        <option value="" selected disabled>Selecionar categoria</option>
+                                        <option value="work">Trabalho</option>
+                                        <option value="study">Estudo</option>
+                                        <option value="personal">Pessoal</option>
+                                        <option value="health">Saúde</option>
+                                        <option value="home">Casa</option>
+                                        <option value="finance">Finanças</option>
+                                        <option value="leisure">Lazer</option>
+                                        <option value="other">Outra</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Custom category -->
+
+                            <div class="mb-3" id="custom-category-container" hidden>
+                                <label for="custom-category" class="form-label">
+                                    Nome da categoria
+                                    <span class="required-mark">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="custom-category"
+                                    name="custom-category"
+                                    class="form-control"
+                                    placeholder="Ex.: Projetos">
+                            </div>
+
+                            <!-- Task time -->
+
+                            <div class="task-time-group">
+                                <div class="task-time-fields">
+
+                                    <!-- Task start time -->
+
+                                    <div class="mb-3">
+                                        <label for="start-time" class="form-label">
+                                            Hora de início
+                                            <span class="required-mark">*</span>
+                                        </label>
+                                        <input
+                                            type="time"
+                                            id="start-time"
+                                            name="start-time"
+                                            class="form-control"
+                                            required>
+                                    </div>
+
+                                    <!-- Task end time -->
+
+                                    <div class="mb-3">
+                                        <label for="end-time" class="form-label">
+                                            Hora de fim
+                                            <span class="required-mark">*</span>
+                                        </label>
+                                        <input
+                                            type="time"
+                                            id="end-time"
+                                            name="end-time"
+                                            class="form-control"
+                                            required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Task notes -->
+
+                            <div class="mb-3 task-notes-group">
+                                <label for="task-notes" class="form-label">
+                                    <i class="fa-regular fa-note-sticky"></i>
+                                    Notas <span class="optional-label">(opcional)</span>
+                                </label>
+                                <textarea
+                                    id="task-notes"
+                                    name="task-notes"
+                                    class="form-control"
+                                    rows="2"
+                                    placeholder="Links, instruções ou apontamentos..."></textarea>
+                            </div>
+
+                            <!-- Form actions -->
+
+                            <div class="task-form-actions">
+
+                                <!-- Submit button -->
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-plus"></i>
+                                    Adicionar tarefa
+                                </button>
+
+                                <!-- Planning tip -->
+
+                                <details class="task-tip">
+                                    <summary class="tip-toggle" aria-label="Consultar dica">
+                                        <i class="fa-solid fa-lightbulb"></i>
+                                    </summary>
+                                    <div class="tip-content">
+                                        <h3>Dica</h3>
+                                        <p>
+                                            Podes concluir uma tarefa em qualquer dia,
+                                            mesmo que tenha sido planeada para outro.
+                                        </p>
+                                    </div>
+                                </details>
+                            </div>
+                            <p id="form-error" role="alert"></p>
+                        </form>
+                    </section>
+                </div>
+            </main>
+
+            <!-- Authentication modal -->
+
+            <div class="modal fade" 
+                id="auth-modal" tabindex="-1"
+                role="dialog" 
+                aria-labelledby="auth-modal-title" 
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <!-- Modal header -->
+
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="auth-modal-title">
+                                Iniciar sessão
+                            </h2>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fechar">
+                            </button>
+                        </div>
+
+                        <!-- Modal body -->
+
+                        <div class="modal-body">
+
+                            <!-- Authentication feedback -->
+
+                            <div id="auth-feedback" role="alert"></div>
+
+                            <!-- Login form -->
+
+                            <form id="login-form" autocomplete="off">
+                                <div class="mb-3">
+                                    <label for="login-email" class="form-label">
+                                        Email
+                                    </label>
+                                    <input
+                                        type="email"
+                                        id="login-email"
+                                        name="login-email"
+                                        class="form-control"
+                                        autocomplete="off"
+                                        required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="login-password" class="form-label">
+                                        Password
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="login-password"
+                                        name="login-password"
+                                        class="form-control"
+                                        autocomplete="off"
+                                        required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Iniciar sessão
+                                </button>
+                            </form>
+
+                            <!-- Registration form -->
+
+                            <form id="register-form" class="d-none">
+                                <div class="mb-3">
+                                    <label for="register-name" class="form-label">
+                                        Nome
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="register-name"
+                                        name="register-name"
+                                        class="form-control"
+                                        autocomplete="name"
+                                        required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="register-email" class="form-label">
+                                        Email
+                                    </label>
+                                    <input
+                                        type="email"
+                                        id="register-email"
+                                        name="register-email"
+                                        class="form-control"
+                                        autocomplete="email"
+                                        required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="register-password" class="form-label">
+                                        Password
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="register-password"
+                                        name="register-password"
+                                        class="form-control"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                        required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Criar conta
+                                </button>
+                            </form>
+
+                            <!-- Authentication mode switch -->
+
+                            <div class="text-center mt-3">
+                                <p id="auth-switch-text">
+                                    Ainda não tens conta?
+                                </p>
+                                <button
+                                    type="button"
+                                    class="btn btn-link p-0"
+                                    id="auth-switch-button">
+                                    Registar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avatar selection modal -->
+
+            <div class="modal fade" 
+                id="avatar-modal" tabindex="-1"
+                role="dialog" 
+                aria-labelledby="avatar-modal-title" 
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <!-- Modal header -->
+
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" 
+                                id="avatar-modal-title">
+                                Escolhe o teu avatar
+                            </h2>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fechar">
+                            </button>
+                        </div>
+
+                        <!-- Modal body -->
+
+                        <div class="modal-body">
+                            <p class="text-center mb-3">
+                                Escolhe o ícone que te representa.
+                            </p>
+                            <div class="avatar-options">
+                                <button type="button" 
+                                    class="avatar-option" 
+                                    data-avatar-icon="fa-user" 
+                                    aria-label="Avatar 1">
+                                    <i class="fa-solid fa-user"></i>
+                                </button>
+                                <button type="button" 
+                                    class="avatar-option" 
+                                    data-avatar-icon="fa-user-astronaut" 
+                                    aria-label="Avatar 2">
+                                    <i class="fa-solid fa-user-astronaut"></i>
+                                </button>
+                                <button type="button" 
+                                    class="avatar-option" 
+                                    data-avatar-icon="fa-user-ninja" 
+                                    aria-label="Avatar 3">
+                                    <i class="fa-solid fa-user-ninja"></i>
+                                </button>
+                                <button type="button" 
+                                    class="avatar-option" 
+                                    data-avatar-icon="fa-user-tie" 
+                                    aria-label="Avatar 4">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </button>
+                                <button type="button" 
+                                    class="avatar-option" 
+                                    data-avatar-icon="fa-user-graduate" 
+                                    aria-label="Avatar 5">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </button>
+                                <button type="button" 
+                                    class="avatar-option" 
+                                    data-avatar-icon="fa-user-secret" 
+                                    aria-label="Avatar 6">
+                                    <i class="fa-solid fa-user-secret"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bootstrap JavaScript -->
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+            <!-- Load Supabase client library and main application script -->
+
+            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+            <script src="js/script.js"></script>
+        </div>
+
+    </body>
+</html>
