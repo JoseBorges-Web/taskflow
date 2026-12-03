@@ -7,7 +7,6 @@ Aplicação web de gestão e organização pessoal de tarefas, desenvolvida no �
 - [Planeador semanal](weekly.md)
 - [Planeador mensal](monthly.md)
 - [Todas as tarefas](all-tasks.md)
-- [Experiência de desenvolvimento](experience.md)
 
 ## Páginas
 
