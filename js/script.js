@@ -1259,15 +1259,18 @@ registerForm.addEventListener("submit", async function(event) {
 
     // Register user with Supabase
 
+    
     const { data, error } = await supabaseClient.auth.signUp({
         email: email,
         password: password,
         options: {
+            emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
             data: {
                 full_name: fullName
             }
         }
     });
+
 
     // Handle registration errors
 
