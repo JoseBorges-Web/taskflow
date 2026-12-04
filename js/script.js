@@ -1259,10 +1259,15 @@ registerForm.addEventListener("submit", async function(event) {
 
     // Register user with Supabase
 
+    const redirectUrl = window.location.hostname === "joseborges-web.github.io"
+    ? "https://joseborges-web.github.io/taskflow/"
+    : window.location.origin;
+
     const { data, error } = await supabaseClient.auth.signUp({
         email: email,
         password: password,
         options: {
+            emailRedirectTo: redirectUrl,
             data: {
                 full_name: fullName
             }
