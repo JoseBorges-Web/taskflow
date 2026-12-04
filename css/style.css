@@ -380,7 +380,7 @@ button {
 .day-header {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 120px 24px;
+    grid-template-columns: 1fr auto auto 24px;
     align-items: center;
     gap: 15px;
     padding: 15px;
@@ -430,7 +430,8 @@ button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 4px 10px;
+   justify-self: end;
+    padding: 4px 8px;
     border-radius: 20px;
     background-color: #DCD1F2;
     color: var(--color-primary-dark);
