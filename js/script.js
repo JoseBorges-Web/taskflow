@@ -555,9 +555,7 @@ function updateDailyTaskCounters() {
 
         // Update the visible counter text
 
-        counter.textContent = taskCount === 1
-            ? "1 tarefa"
-            : `${taskCount} tarefas`;
+        counter.textContent = taskCount;
 
         // Update the accessibility label
 
